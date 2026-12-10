@@ -3,8 +3,16 @@ message: "Please cite this manuscript and its accompanying verification programs
 title: "Improved Asymptotic Erdős–Ginzburg–Ziv Bounds in All Dimensions via Free-Argument Contraction and Marked-Face Localization"
 type: software
 version: "1.0.0"
+doi: "10.5281/zenodo.25068162"
 date-released: "2026-12-11"
 repository-code: "https://github.com/zxcipo753/erdos-ginzburg-ziv-all-dimensions-asymptotic-bounds"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25068162"
+    description: "Zenodo version DOI (v1.0.0)"
+  - type: doi
+    value: "10.5281/zenodo.25068161"
+    description: "Zenodo concept DOI (all versions)"
 license: MIT
 authors: &authors
   - given-names: "Peiwei"

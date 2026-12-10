@@ -3,7 +3,7 @@
 **Peiwei Wu and Qian Peng** · December 11, 2026  
 Corresponding author: [Qian Peng](mailto:qianpeng@student.unimelb.edu.au). Author identifiers: [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) · [Qian Peng](https://orcid.org/0009-0009-2486-2485).
 
-[Manuscript PDF](egz_all_dimensions.pdf) · [LaTeX source](egz_all_dimensions.tex)
+[Manuscript PDF](egz_all_dimensions.pdf) · [LaTeX source](egz_all_dimensions.tex) · [Zenodo DOI (v1.0.0)](https://doi.org/10.5281/zenodo.25068162) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25068161)
 
 ## Main Results
 
