@@ -1,0 +1,37 @@
+{
+  "title": "Improved Asymptotic Erdős–Ginzburg–Ziv Bounds in All Dimensions via Free-Argument Contraction and Marked-Face Localization",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-11",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "Set M_d = binom(2d - 1, d). For every fixed dimension d >= 4, we prove that the weak Erdős–Ginzburg–Ziv constant satisfies w(F_p^d) <= M_d for every prime p, that Zakharov's lattice constant satisfies L(d) <= M_d - 2, and that w(F_p^d) <= M_d - 2 for all sufficiently large primes p without assuming full stabilization. Consequently, s(C_p^d) <= (M_d - 2)p + o_d(p) along primes and s(C_n^d) <= (M_d - 2)n + o_d(n) for arbitrary positive moduli n, improving the uniform coefficient M_d + 1 by three in every dimension d >= 4 (yielding 33, 124, 460, 1714, ... in dimensions 4, 5, 6, 7, ...). The proofs combine a sharp two-argument contraction rank bound R_2(d) < M_d, degree-(d - 1) interpolation and marked-face localization in arbitrary dimension, and a bounded-projection localization argument lifting weak configurations with one-dimensional kernel. We also establish quartic separation on every genuine four-dimensional hollow facet (together with a 33-vertex convex counterexample showing flat caps alone do not suffice) and narrow potential exceptions to dimension-five stabilization to L(5) <= limsup_p w(F_p^5) <= max{L(5), 46}.",
+  "keywords": [
+    "Erdős–Ginzburg–Ziv constant",
+    "short zero-sum constant",
+    "hollow lattice polytopes",
+    "polynomial method",
+    "additive combinatorics",
+    "finite abelian groups"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/erdos-ginzburg-ziv-all-dimensions-asymptotic-bounds",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

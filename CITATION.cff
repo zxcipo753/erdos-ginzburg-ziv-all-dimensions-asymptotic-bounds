@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite this manuscript and its accompanying verification programs."
+title: "Improved Asymptotic Erdős–Ginzburg–Ziv Bounds in All Dimensions via Free-Argument Contraction and Marked-Face Localization"
+type: software
+version: "1.0.0"
+date-released: "2026-12-11"
+repository-code: "https://github.com/zxcipo753/erdos-ginzburg-ziv-all-dimensions-asymptotic-bounds"
+license: MIT
+authors: &authors
+  - given-names: "Peiwei"
+    family-names: "Wu"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - given-names: "Qian"
+    family-names: "Peng"
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+preferred-citation:
+  type: unpublished
+  title: "Improved Asymptotic Erdős–Ginzburg–Ziv Bounds in All Dimensions via Free-Argument Contraction and Marked-Face Localization"
+  authors: *authors
+  year: 2026
+  month: 12
+keywords:
+  - "Erdős–Ginzburg–Ziv constant"
+  - "short zero-sum constant"
+  - "hollow lattice polytopes"
+  - "polynomial method"
+  - "additive combinatorics"
+  - "finite abelian groups"

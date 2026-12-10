@@ -1,0 +1,1065 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\hypersetup{
+  pdftitle={Improved Asymptotic Erdos-Ginzburg-Ziv Bounds in All Dimensions via Free-Argument Contraction and Marked-Face Localization},
+  pdfauthor={Peiwei Wu and Qian Peng}
+}
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{itemsep=0.25em,topsep=0.4em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\affZ}{\operatorname{aff}_{\Z}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\w}{\mathfrak{w}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\codim}{\operatorname{codim}}
+
+\title{Improved Asymptotic Erd\H{o}s--Ginzburg--Ziv Bounds in All Dimensions via Free-Argument Contraction and Marked-Face Localization}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Set \(M_d=\binom{2d-1}{d}\). For every fixed dimension \(d\ge4\), we prove
+that the weak Erd\H{o}s--Ginzburg--Ziv constant satisfies
+\(\w(\F_p^d)\le M_d\) for every prime \(p\), that Zakharov's lattice constant
+satisfies \(L(d)\le M_d-2\), and that \(\w(\F_p^d)\le M_d-2\) for all
+sufficiently large primes \(p\) without assuming full stabilization.
+Consequently, \(s(C_p^d)\le(M_d-2)p+o_d(p)\) along primes and
+\(s(C_n^d)\le(M_d-2)n+o_d(n)\) for arbitrary positive moduli \(n\), saving
+three against the uniform coefficient \(M_d+1\) in every dimension \(d\ge4\)
+(yielding \(33,124,460,1714,\ldots\) for \(d=4,5,6,7,\ldots\)). The proofs
+combine a sharp field-uniform two-argument contraction rank bound
+\(R_2(d)<M_d\), degree-\((d-1)\) interpolation and common-functional
+marked-face localization in arbitrary dimension, and a bounded-projection
+localization argument with a one-kernel-coordinate rational lift. We also
+prove quartic separation on every genuine four-dimensional hollow facet
+(contrasted with a 33-vertex convex flat-cap counterexample) and narrow
+potential exceptions to dimension-five stabilization to
+\(L(5)\le\limsup_{p\to\infty}\w(\F_p^5)\le\max\{L(5),46\}\).
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Write \(C_n=\Z/n\Z\). For a finite abelian group \(G\) of exponent \(n\), the
+\emph{Erd\H{o}s--Ginzburg--Ziv constant} \(s(G)\) is the least integer \(t\)
+such that every sequence of \(t\) elements of \(G\) (with repetitions allowed)
+contains a zero-sum subsequence of length \(n\), and the \emph{short zero-sum
+constant} \(\eta(G)\) is the least integer forcing a nonempty zero-sum
+subsequence of length at most \(n\). Classical results give \(s(C_n)=2n-1\)
+\cite{EGZ}, \(s(C_n^2)=4n-3\) \cite{Reiher}, a linear upper bound in every
+fixed rank \cite{AlonDubiner}, and exponential lower bounds in growing rank
+\cite{Elsholtz,Edel}. In rank three, Han and Zhang \cite{HZ} proved
+\(s(C_n^3)=9n+o(n)\) for odd \(n\), and Peng and Wu \cite{PW3} determined
+the exact values \(s(C_p^3)=9p-8\) and \(\eta(C_p^3)=8p-7\) for all primes
+\(p\ge2^{10^{13}}\).
+
+For a prime \(p\), call a subset \(X\subset\F_p^d\) \emph{\(p\)-hollow} if
+every \(p\)-tuple \((x_1,\ldots,x_p)\in X^p\) summing to zero is constant,
+and write \(\w(\F_p^d)\) for the maximum cardinality of a \(p\)-hollow set.
+Equivalently, \(p-1\) copies of each element of \(X\) form a sequence in
+\(C_p^d\) with no \(p\)-term zero-sum. For a finite set \(X\subset\Q^d\),
+write \(\affZ U\) for the affine lattice of integral affine combinations of
+a nonempty subset \(U\subseteq X\). Zakharov's \emph{lattice constant}
+\(L(d)\) \cite[Definition~1.4]{Zak} is the maximum number of vertices of a
+rational polytope \(P=\conv X\) of dimension at most \(d\) such that
+\begin{equation}\label{eq:unit}
+  \relint F \cap \affZ(\operatorname{vert} F)=\varnothing
+  \qquad\text{for every positive-dimensional face } F \text{ of } P,
+\end{equation}
+including \(P\) itself. We call a vertex set \(X\) satisfying~\eqref{eq:unit}
+a \emph{unit configuration}. Zakharov \cite[Theorem~1.2, Propositions~1.3
+and~1.5]{Zak} proved that \(s(C_p^d)=p\,\w(\F_p^d)+o_d(p)\) as
+\(p\to\infty\), that \(\w(\F_p^d)\ge L(d)\) for all sufficiently large primes,
+and that
+\[
+  \w(\F_p^d)\le M_d+1, \qquad M_d:=\binom{2d-1}{d},
+\]
+and conjectured that \(\w(\F_p^d)=L(d)\) eventually for every fixed \(d\)
+\cite[Conjecture~1.6]{Zak}. In the preprint \cite[Theorem~1.2]{HZ}, Han and
+Zhang proved that for any fixed integers \(d,W\ge1\), an eventual weak bound
+\(\w(\F_p^d)\le W\) along primes implies \(s(C_n^d)\le Wn+o_{d,W}(n)\) over
+all positive integers \(n\); combined with Zakharov's proposition this gave
+\(s(C_n^d)\le(M_d+1)n+o_d(n)\). In dimension four, Peng and Wu \cite{PW4}
+resolved Zakharov's stabilization conjecture \(\w(\F_p^4)=L(4)\) and proved
+\(20\le L(4)\le32\).
+
+The purpose of this paper is to establish uniform improvements across
+\emph{every} fixed dimension \(d\ge4\), without requiring full stabilization
+for \(d\ge5\).
+
+\begin{theorem}[All-dimensional bounds]\label{thm:main}
+Let \(d\ge4\) and set \(M_d=\binom{2d-1}{d}\). Then:
+\begin{enumerate}
+\item For every prime \(p\), \(\w(\F_p^d)\le M_d\).
+\item For the lattice constant, \(L(d)\le M_d-2\).
+\item For all sufficiently large primes \(p\) (depending on \(d\)),
+\(\w(\F_p^d)\le M_d-2\). More precisely, for every \(d\ge5\),
+\begin{equation}\label{eq:cutoff}
+  L(d)\ \le\ \limsup_{p\to\infty}\w(\F_p^d)
+  \ \le\ \max\!\left\{L(d),\,M_d-\binom{d+1}{2}+4\right\}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Asymptotic EGZ bounds]\label{cor:egz}
+For every fixed \(d\ge4\),
+\[
+  s(C_p^d)\le(M_d-2)p+o_d(p)\quad(p\text{ prime}),\qquad
+  \eta(C_p^d)\le(M_d-3)p+o_d(p),
+\]
+and for arbitrary positive integers \(n\to\infty\),
+\[
+  s(C_n^d)\le(M_d-2)n+o_d(n).
+\]
+\end{corollary}
+
+In dimensions \(d=4,5,6,7,8\), Theorem~\ref{thm:main} lowers the uniform
+asymptotic coefficient from \(M_d+1\) to \(M_d-2\) (see Table~\ref{tab:dims});
+in the special case \(d=4\) the companion paper \cite{PW4} sharpens \(33\)
+further to \(32\) via shared-edge reflection counts.
+
+\begin{table}[ht]
+\centering
+\caption{Two-argument contraction rank and upper bounds in dimensions
+\(d=4,\ldots,8\).}\label{tab:dims}
+\vspace{4pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(d\) & \(R_2(d)\) & All-prime \(\w(\F_p^d)\) & \(L(d)\) and eventual \(\w(\F_p^d)\) & Previous \(M_d+1\) \\
+\midrule
+4 & 20 & 35 & 33 & 36 \\
+5 & 42 & 126 & 124 & 127 \\
+6 & 112 & 462 & 460 & 463 \\
+7 & 240 & 1,716 & 1,714 & 1,717 \\
+8 & 660 & 6,435 & 6,433 & 6,436 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We also establish two structural results that govern extensions of the
+method. First, in Section~\ref{sec:interp} we prove that every genuine
+four-dimensional hollow facet admits a quartic separating any exterior or
+interior test point from its vertices, while exhibiting an explicit 33-vertex
+convex integer configuration obeying the flat caps \((2,4,7)\) for which
+every vanishing quartic vanishes at the interior origin. Second, in
+Section~\ref{sec:dim5} we combine bounded-projection gluing with the
+three-dimensional classification of maximal integral lattice-free
+three-polytopes \cite{AWW,AKW} and the rank-four patch obstruction of
+\cite{PW4} to narrow potential failures of stabilization in dimension five.
+
+\begin{theorem}[Dimension-five stabilization window]\label{thm:dim5}
+\[
+  L(5)\ \le\ \limsup_{p\to\infty}\w(\F_p^5)\ \le\ \max\{L(5),46\}.
+\]
+In particular, since \(L(5)\ge42\), any failure of stabilization in
+dimension five requires an infinitely recurring weak size strictly above
+\(L(5)\) in \(\{43,44,45,46\}\).
+\end{theorem}
+
+\section{Sharp two-argument contraction rank and the all-prime bound}\label{sec:rank}
+
+Write \(\cP_t\) for polynomials over a field in \(d\) variables of total
+degree at most \(t\). A \emph{relation of degree \(t\)} on a finite set
+\(X\) is a function \(h:X\to\F_p\) (or \(\Q\)) such that
+\(\sum_{x\in X}h(x)f(x)=0\) for all \(f\in\cP_t\). Set
+\(H_d(j)=\binom{d+j}{d}\) for \(j\ge0\) and \(H_d(-1)=0\), and for a prime
+\(p\) put
+\[
+  A_{d,p}(j)=\#\bigl\{\alpha\in\{0,\ldots,p-1\}^d : |\alpha|\le j\bigr\},
+  \qquad A_{d,p}(-1)=0.
+\]
+
+\begin{proposition}[Sharp two-argument evaluation rank]\label{prop:rank}
+For any polynomial \(B(u,v)\) of total degree at most \(d\) in
+\(u=(u_1,\ldots,u_d)\) and \(v=(v_1,\ldots,v_d)\) over \(\F_p\), the
+evaluation matrix \((B(u,v))_{u,v\in\F_p^d}\) has rank at most
+\[
+  R_{2,p}(d):=A_{d,p}(\lfloor d/2\rfloor)+A_{d,p}(\lfloor(d-1)/2\rfloor)
+  \ \le\ R_2(d):=H_d(\lfloor d/2\rfloor)+H_d(\lfloor(d-1)/2\rfloor).
+\]
+Explicitly,
+\[
+  R_2(2m+1)=2\binom{3m+1}{m},\qquad
+  R_2(2m)=2\binom{3m-1}{m-1}+\binom{3m-1}{m}.
+\]
+Both \(R_{2,p}(d)\) (on \(\F_p^d\times\F_p^d\)) and \(R_2(d)\) (for
+\(p>\lfloor d/2\rfloor\)) are attained by polynomials of total degree at most
+\(d\). Moreover, \(R_2(d)<M_d\) for every \(d\ge4\), with
+\(R_2(d)=\Theta\bigl((3\sqrt3/2)^d/\sqrt d\bigr)\) while
+\(M_d\sim4^d/(2\sqrt{\pi d})\).
+\end{proposition}
+
+\begin{proof}
+Reduce each variable power modulo \(z^p-z\), which does not increase total
+degree. Every surviving monomial \(u^\alpha v^\beta\) with
+\(|\alpha|+|\beta|\le d\) satisfies either \(|\alpha|\le\lfloor d/2\rfloor\)
+or \(|\beta|\le\lfloor(d-1)/2\rfloor\): for odd \(d=2m+1\) at least one of
+\(|\alpha|,|\beta|\) is at most \(m\); for even \(d=2m\) either
+\(|\alpha|\le m\) or \(|\beta|\le m-1\). Grouping terms by their low-degree
+\(u\)-monomial or low-degree \(v\)-monomial yields a sum of at most
+\(A_{d,p}(\lfloor d/2\rfloor)+A_{d,p}(\lfloor(d-1)/2\rfloor)\) rank-one
+matrices.
+
+For sharpness, let \(L_i=\{\alpha\in\{0,\ldots,p-1\}^d:|\alpha|=i\}\). The
+generating polynomial \((1+z+\cdots+z^{p-1})^d\) has coefficients symmetric
+and unimodal about \(d(p-1)/2\) (by induction on \(d\), since convolution
+with \(1+z+\cdots+z^{p-1}\) preserves symmetry and unimodality). For
+\(i<d/2\), since \(i\le d-i\le d(p-1)-i\), we have \(|L_i|\le|L_{d-i}|\).
+Choose an injection \(\phi_i:L_i\hookrightarrow L_{d-i}\) for each
+\(0\le i<d/2\), and sum \(u^\alpha v^{\phi_i(\alpha)}+u^{\phi_i(\alpha)}v^\alpha\)
+over \(i<d/2\), together with \(\sum_{\alpha\in L_m}u^\alpha v^\alpha\) when
+\(d=2m\) is even. The resulting coefficient matrix in the reduced monomial
+basis is a partial permutation matrix of rank \(R_{2,p}(d)\). Since reduced
+monomials are linearly independent as functions on \(\F_p^d\), the full-grid
+evaluation matrix has rank \(R_{2,p}(d)\).
+
+Finally, for \(d\ge4\), \(H_d(\lfloor d/2\rfloor)\le H_d(d-2)=\binom{2d-2}{d}\),
+while \(H_d(\lfloor(d-1)/2\rfloor)<\binom{2d-2}{d-1}\) because
+\(\lfloor(d-1)/2\rfloor\le d-2\) and \(H_d(d-2)=\binom{2d-2}{d}<\binom{2d-2}{d-1}\).
+Summing gives \(R_2(d)<\binom{2d-2}{d}+\binom{2d-2}{d-1}=M_d\). Stirling's
+formula gives the stated asymptotics.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1)]
+At \(p=2\) any pair summing to zero is equal, so \(\w(\F_2^d)=2^d<M_d\) for
+all \(d\ge4\) (as \(16<35\) and \(M_{d+1}/M_d=4-2/(d+1)>2\)). Assume \(p\) is
+odd and let \(X\subset\F_p^d\) be \(p\)-hollow. Consider Zakharov's
+zero-sum indicator \cite[\S2.1]{Zak}
+\begin{equation}\label{eq:indicator}
+  D(y_1,\ldots,y_p)=\prod_{\nu=1}^d\left(1-\left(\sum_{j=1}^p y_{j,\nu}\right)^{p-1}\right),
+\end{equation}
+of total degree \(d(p-1)\). Let \(h:X\to\F_p\) be a degree-\((d-1)\) relation
+on \(X\). Contracting a slot means multiplying by \(h(y_j)\) and summing over
+\(y_j\in X\). Any monomial surviving \(p-k\) contractions must have degree at
+least \(d\) in each contracted slot, leaving total degree at most
+\(d(p-1)-d(p-k)=d(k-1)\) in the \(k\) free slots.
+
+Taking \(k=1\) gives a polynomial of degree \(0\) on \(\F_p^d\), hence a
+constant \(c\). Because \(X\) is \(p\)-hollow, evaluating at \(y_1=x\in X\)
+picks out only the constant tuple \((x,\ldots,x)\), giving \(h(x)^{p-1}=c\).
+Thus every nonzero degree-\((d-1)\) relation on \(X\) has full support, and
+the relation space has dimension at most \(1\) (otherwise a linear combination
+would vanish at a chosen site).
+
+Taking \(k=2\) produces a polynomial \(B(u,v)\) of total degree at most \(d\).
+On \(X\times X\), \(p\)-hollowness makes the evaluation matrix diagonal with
+diagonal entries \(h(x)^{p-2}\). If \(h\) is nonzero, every diagonal entry is
+nonzero and hence \(|X|=\operatorname{rank}(B|_{X\times X})\le R_{2,p}(d)\)
+by Proposition~\ref{prop:rank}. Consequently, whenever \(|X|>R_{2,p}(d)\),
+the degree-\((d-1)\) evaluation rows on \(X\) are linearly independent, so
+\(|X|\le A_{d,p}(d-1)\le M_d\). Since \(R_{2,p}(d)\le R_2(d)<M_d\), this
+yields \(\w(\F_p^d)\le\max\{R_{2,p}(d),A_{d,p}(d-1)\}\le M_d\).
+\end{proof}
+
+\begin{remark}[Barriers for higher arity, lower degrees, and coordinate gradings]\label{rem:barriers}
+Leaving \(k\ge3\) slots free produces a diagonal \(k\)-tensor of degree at
+most \(d(k-1)\) whose slice rank \cite{Tao} is bounded by
+\(k A_{d,p}(\lfloor d(k-1)/k\rfloor)\); even with asymmetric cutoffs
+\(\sum_{i=1}^k j_i\ge(d-1)(k-1)\), convexity of \(H_d\) makes every
+unreduced \(k\ge3\) budget at least \(R_2(d)\) for \(d\ge4\). Annihilating
+only degree \(a<d-1\) leaves residual degree \(d(k-1)+(d-a-1)(p-k)\), which
+grows with \(p\). For fixed \(p\), tensoring \(X\) with itself and applying
+the uncontracted \(p\)-slot bound recovers a base below \(4\) approaching
+\(4\) as \(p\to\infty\) \cite{Naslund}. Finally, in the one-slot method with
+any positive coordinate weights \(w_1,\ldots,w_d>0\), every exponent
+\(|\alpha|\le d-1\) has cyclic-rotation average weight
+\((|\alpha|/d)\sum w_i<\sum w_i\), so at least \(M_d/d\) moments lie below
+the cutoff for \(p>d\); positive coordinate gradings alone therefore cannot
+lower the uniform exponential base below \(4\).
+\end{remark}
+
+\section{Interpolation inside a face and quartic separation}\label{sec:interp}
+
+\begin{lemma}[Degree-\(r\) interpolation and separators]\label{lem:sep}
+Let \(U\subset\F_p^d\) be a \(p\)-hollow set of affine dimension \(r\ge0\),
+or a finite unit configuration in \(\Q^d\) of affine dimension \(r\ge0\).
+\begin{enumerate}
+\item For \(r\ge1\), the space of degree-\((r-1)\) relations on \(U\) has
+dimension at most \(1\), with every nonzero relation having full support,
+and \(\cP_r\) interpolates every function on \(U\).
+\item For any point \(q\notin U\), there exists \(f\in\cP_{\max(r,2)}\)
+with \(f(q)=1\) and \(f|_U=0\).
+\item More generally, for any \(t\ge\max(2,r)\) and any set \(Q\) of
+\(s\le t-1\) distinct points disjoint from \(U\), the evaluation rows of
+\(\cP_t\) on \(U\cup Q\) are linearly independent.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The rational statements follow from the finite-field statements by clearing
+denominators and reducing at sufficiently large primes (since a fixed unit
+configuration reduces to a \(p\)-hollow set outside finitely many primes
+\cite[Proposition~1.5]{Zak}). Work over \(\F_p\) inside \(\aff U\cong\F_p^r\).
+
+(1) The one-slot contraction of Section~\ref{sec:rank} in dimension \(r\)
+gives at most one degree-\((r-1)\) relation, with full support if nonzero.
+If \(h\) were a nonzero degree-\(r\) relation on \(U\), it would have full
+support; multiplying \(h\) by an affine form vanishing at one site of \(U\)
+and nonzero at another would produce a nonzero degree-\((r-1)\) relation
+missing a site, a contradiction.
+
+(2) If \(q\notin\aff U\), an affine form separates \(q\) from \(U\). For
+\(r=0\), a constant works; for \(r=1\), \(|U|\le2\) and a quadratic works.
+Suppose \(r\ge2\), \(q\in\aff U\), and there is a degree-\(r\) relation \(h\)
+on \(U\cup\{q\}\) with \(h(q)\ne0\). For every affine form \(\ell\) on
+\(\aff U\) vanishing at \(q\), the weighted function \(u\mapsto h(u)\ell(u)\)
+is a degree-\((r-1)\) relation on \(U\). These cannot all vanish, since
+otherwise \(h|_U\equiv0\) contradicting \(\sum h=0\). Hence some product is
+nonzero, forcing \(h(u)\ne0\) for all \(u\in U\) by full support. Since
+\(U\) spans \(\aff U\), the map \(\ell\mapsto(h(u)\ell(u))_{u\in U}\)
+injects the \(r\)-dimensional space of forms vanishing at \(q\) into the
+at-most-\(1\)-dimensional space of degree-\((r-1)\) relations on \(U\),
+contradicting \(r\ge2\).
+
+(3) Suppose \(h\) is a degree-\(t\) relation on \(U\cup Q\). Multiplying by
+any affine form vanishing on \(\aff U\) yields a degree-\((t-1)\) relation
+supported on \(Q\setminus\aff U\), which must vanish because \(|Q|\le t-1\)
+distinct points are interpolated by products of at most \(t-2\) linear forms.
+Thus \(Q\subset\aff U\) for the support of \(h\). Put \(A=\aff Q\) and
+\(a=\dim A\le s-1\le t-2\). Multiplying \(h\) by any affine form on
+\(\aff U\) vanishing on \(A\) gives a degree-\((t-1)\) relation on \(U\).
+If \(t>r\), this relation vanishes by (1); if \(t=r\), the space of forms
+vanishing on \(A\) has dimension \(r-a\ge2\), so the same injectivity
+argument as in (2) forces every such product to vanish. Hence \(h\) is
+supported in \(A\). Fix \(q\in Q\). By (2) there is a separator \(f_1\) of
+degree at most \(\max(2,a)\) on \(A\) with \(f_1(q)=1\) and
+\(f_1|_{U\cap A}=0\). If \(a=0\), \(Q=\{q\}\) and \(f_1\) kills \(U\cap A\).
+If \(a\ge1\), extend \(q\) to an affine basis of \(A\) from \(Q\); one
+hyperplane in \(A\) avoids \(q\) and kills the other \(a\) basis elements,
+and each remaining element of \(Q\) costs one further linear factor, giving
+\(f_2\) of degree at most \(s-a\) with \(f_2(q)=1\) and
+\(f_2|_{Q\setminus\{q\}}=0\). Then \(f_1f_2\) has degree at most
+\(\max(2,a)+s-a\le s+1\le t\) (note \(s\ge2\) whenever \(a=1\)) and
+isolates \(q\), so \(h(q)=0\). Repeating for every \(q\in Q\) leaves a
+degree-\(t\) relation on \(U\), which vanishes by (1).
+\end{proof}
+
+In particular, setting \(r=4\) in Lemma~\ref{lem:sep}(2) proves that a
+quartic separates \emph{every} exterior or interior test point \(q\notin U\)
+from any genuine four-dimensional hollow vertex support \(U\), even when
+\(|U|\ge17\) exceeds the four-family Rado--Horn capacity \(4\cdot4=16\)
+\cite{Rado}. Remarkably, convexity and the low-dimensional flat caps alone
+do \emph{not} suffice.
+
+\begin{proposition}[Flat-cap counterexample to quartic separation]\label{prop:33ex}
+Consider the curve \(C(u)=(u,u^3,u^5,u^7)\in\Z^4\) and the \(33\)-point set
+\[
+  U=\{C(a): a\in\{201,203,\ldots,233\}\}\ \cup\
+    \{-C(a): a\in\{201,203,\ldots,231\}\}.
+\]
+Then every point of \(U\) is an exposed vertex of \(\conv U\), every affine
+line contains at most \(2\) points of \(U\), every affine plane contains at
+most \(4\), every affine hyperplane contains at most \(7\), and the origin
+\(0\) lies in \(\intr(\conv U)\setminus\affZ U\). Nevertheless, every
+quartic polynomial in \(\Q[x_1,x_2,x_3,x_4]\) vanishing on \(U\) also
+vanishes at \(0\).
+\end{proposition}
+
+\begin{proof}
+For each parameter \(a\) in the set and \(v=u/a\), the linear form
+\(\ell_a(C(u))=\frac{3}{2}v-\frac{1}{2}v^3\) satisfies
+\(1-\ell_a(C(u))=\frac{1}{2}(v-1)^2(v+2)>0\) for all \(v\ne1\) with
+\(v>-2\), which holds across all signed parameters (since
+\(233/201<2\)). Hence every point of \(U\) is exposed. Any four points with
+distinct \(a^2\) are linearly independent by the Vandermonde determinant in
+\(u^2\). An affine line or plane missing \(0\) contains no opposite pair and
+has linear span of dimension at most \(2\) or \(3\), respectively, while a
+plane through \(0\) contains at most two opposite pairs; this gives the line
+cap \(2\) and plane cap \(4\). Any hyperplane restricts on \(C(u)\) to a
+nonzero univariate polynomial of degree at most \(7\). Since \(U\) contains
+\(16\) opposite pairs spanning \(\R^4\), \(0\in\intr(\conv U)\), while all
+first coordinates are odd, so \(0\notin\affZ U\). Finally, any quartic
+restricts along \(C(u)\) to a univariate polynomial of degree at most \(28\);
+vanishing at \(33\) distinct values forces it to vanish identically, and
+hence at \(u=0\).
+\end{proof}
+
+\section{Marked-face localization and the lattice bound \texorpdfstring{\(L(d)\le M_d-2\)}{L(d) <= Md - 2}}\label{sec:lattice}
+
+Let \(X\subset\Z^d\) be a full-dimensional unit configuration normalized so
+that \(\affZ X=\Z^d\), and set \(P=\conv X\). Call a positive-dimensional
+face \(F\) of \(P\) \emph{marked} if \(\relint F\cap\Z^d\ne\varnothing\),
+and write \(U_F=X\cap F\).
+
+\begin{lemma}[Localization of relations on marked faces]\label{lem:loc}
+Let \(F_1,\ldots,F_b\) be distinct inclusion-maximal marked faces of \(P\),
+and let \(Q\) be a finite set of nonvertex lattice points of \(P\) such that
+each \(q\in Q\) lies in \(\bigcup_{j=1}^b F_j\) and every maximal marked face
+containing \(q\) belongs to \(\{F_1,\ldots,F_b\}\). Set \(T=X\cup Q\) and
+\(U=\bigcup_{j=1}^b U_{F_j}\).
+\begin{enumerate}
+\item For every prime \(p\) avoiding the finitely many prime divisors of
+face-lattice saturation indices of \(P\), every nonconstant \(p\)-term
+zero-sum in \(T\bmod p\) lies entirely in one of the faces \(F_j\).
+\item Let \(h\) be a degree-\((d-1)\) relation on \(T\) (over \(\Q\) or at
+such a prime \(p\)). If either \(|X\setminus U|>R_2(d)\) or
+\(|X|-\sum_{j=1}^b(|U_{F_j}|-\dim F_j-1)>R_2(d)\), then \(h\) is supported
+on \(U\cup Q\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) A \(p\)-term zero-sum from \(T\bmod p\) has ordinary integer mean
+\(m\in P\cap\Z^d\). Let \(G\) be the minimal face of \(P\) containing \(m\).
+All used entries lie in \(G\). If no entry from \(Q\) is used, \(p\)-hollowness
+of \(X\bmod p\) forces a constant tuple. If an entry \(q\in Q\) is used,
+then \(G\) is a marked face containing \(q\), hence is contained in some
+maximal marked face containing \(q\), which by hypothesis is one of
+\(F_1,\ldots,F_b\).
+
+(2) By reduction modulo large primes it suffices to work over \(\F_p\). Let
+\(c\) be the constant one-free contraction of~\eqref{eq:indicator} with
+\(h\), and let \(B\) be its two-free contraction. By (1), for every
+\(x\in X\setminus U\) the only zero-sum tuple starting at \(x\) is constant,
+so \(h(x)^{p-1}=c\) and the restriction of \(B\) to \((X\setminus U)^2\) is
+diagonal with entries \(h(x)^{p-2}\). If \(|X\setminus U|>R_2(d)\) and
+\(c\ne0\), then \(\operatorname{rank}(B)\ge|X\setminus U|>R_2(d)\),
+contradicting Proposition~\ref{prop:rank}.
+
+For the second condition, let \(E\) be the space of functions \(f:T\to\F_p\)
+whose restriction to \((U_{F_j}\cup(Q\cap F_j))\) agrees with an affine
+function on \(\aff F_j\) for each \(j\). On every zero-sum tuple from \(T\),
+either the tuple is constant or it lies in a single \(F_j\), so
+\(\sum_{i=1}^p f(y_i)=0\) in \(\F_p\). Fixing \(y_1=t\), multiplying by
+\(D(t,y_2,\ldots,y_p)\prod_{i=2}^p h(y_i)\), and summing yields
+\(c f(t)+(p-1)(B(hf))(t)=0\), i.e., \(B(hf)=cf\). Since \(U_{F_j}\) spans
+\(\aff F_j\), imposing affinity on \(U_{F_j}\cup(Q\cap F_j)\) places at
+most \(|U_{F_j}|-\dim F_j-1\) linear conditions on \(f|_X\) (and determines
+\(f\) on \(Q\cap F_j\) uniquely from \(f|_{U_{F_j}}\)), so
+\(\dim E\ge|X|-\sum_{j=1}^b(|U_{F_j}|-\dim F_j-1)>R_2(d)\). If \(c\ne0\),
+then \(E\subseteq\operatorname{im}B\), contradicting
+Proposition~\ref{prop:rank}. Hence \(c=0\), so \(h(x)^{p-1}=0\) for every
+\(x\in X\setminus U\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+For \(d=4\), the bound \(L(4)\le33\) (and indeed \(L(4)\le32\)) is proved in
+\cite{PW4}. Assume \(d\ge5\). A rank-deficient configuration satisfies the
+smaller lower-dimensional bound, so assume \(X\subset\Z^d\) spans \(\R^d\)
+with \(\affZ X=\Z^d\), and write \(N=|X|\). Every proper face \(F\) of
+\(P=\conv X\) has \(|U_F|\le M_{d-1}\) by Theorem~\ref{thm:main}(1) and
+reduction. Set \(t=d-1\).
+
+For \(N\ge M_d-1\) we verify two inequalities:
+\begin{equation}\label{eq:twoface}
+  N-2M_{d-1}>R_2(d),\qquad N-M_{d-1}>2^d.
+\end{equation}
+Indeed, for \(d\ge5\), \(\lfloor d/2\rfloor\le d-3\), so
+\(R_2(d)\le2H_d(d-3)=2\binom{2d-3}{d}=\frac{d-2}{2d-1}M_d\), whereas
+\(M_d-2M_{d-1}=\frac{d-1}{2d-1}M_d\), leaving a gap of
+\(M_d/(2d-1)\ge126/9=14>1\). For the second inequality,
+\(M_{d-1}/M_d=d/(4d-2)\le5/18\), so \(M_d-1-M_{d-1}\ge\frac{13}{18}M_d-1>2^d\)
+at \(d=5\) (\(90>32\)) and by induction since \(M_{d+1}/M_d>3>2\).
+
+By~\eqref{eq:twoface}, removing the vertices of any single maximal marked
+face leaves more than \(2^d\) vertices, hence a same-parity pair whose
+midpoint is an ambient lattice point outside that face. Thus \(P\) has at
+least two distinct maximal marked faces. Choose one lattice point
+\(q_F\in\relint F\cap\Z^d\) in each maximal marked face \(F\).
+
+If \(N=M_d\), the \(M_d\) evaluation rows \(e_x\in\cP_t^*\) (\(x\in X\)) are
+linearly independent by Theorem~\ref{thm:main}(1), so they span \(\cP_t^*\).
+Hence \(X\cup\{q_F\}\) carries a degree-\(t\) relation \(h\) with
+\(h(q_F)\ne0\). By~\eqref{eq:twoface} and Lemma~\ref{lem:loc}, \(h\) is
+supported on \(U_F\cup\{q_F\}\), contradicting Lemma~\ref{lem:sep}(2). This
+rules out \(N=M_d\).
+
+Suppose henceforth that \(N=M_d-1\). Again the \(e_x\) (\(x\in X\)) are
+linearly independent, so the quotient \(\cP_t^*/\operatorname{span}\{e_x:x\in X\}\)
+is one-dimensional, and every \(e_{q_F}\) has nonzero image there (by
+single-face localization and Lemma~\ref{lem:sep}(2)). Scale each \(e_{q_F}\)
+by a nonzero rational scalar to give all of them the same nonzero image
+\(v_0+\operatorname{span}\{e_x\}\), writing
+\(b_F e_{q_F}=v_0+\sum_{x\in X}a_{F,x}e_x\) (\(b_F\ne0\)). For any two
+maximal marked faces \(F,G\), subtracting these identities gives a relation
+on \(X\cup\{q_F,q_G\}\). By~\eqref{eq:twoface} and Lemma~\ref{lem:loc},
+\(a_{F,x}=a_{G,x}\) for every \(x\notin F\cup G\). Define \(a_x\in\Q\) to be
+this common value whenever some maximal marked face omits \(x\) (and \(0\)
+otherwise), and set \(v:=v_0+\sum_{x\in X}a_x e_x\). Then \(v\) has nonzero
+image modulo \(\operatorname{span}\{e_x:x\in X\}\) and satisfies, for
+\emph{every} maximal marked face \(F\),
+\begin{equation}\label{eq:commonv}
+  v=b_F e_{q_F}+\sum_{x\in U_F}b_{F,x}e_x,\qquad b_F\ne0.
+\end{equation}
+
+Homogenize by \(\bar x=(1,x)\in V=\Q^{d+1}\), identifying \(e_x\) with
+\(\bar x^{\otimes t}\in\Sym^t V\). Set \(V_F=\operatorname{span}\{\bar x:x\in U_F\}\)
+and \(A=\bigcap_F V_F\). Since \(\bigcap_F\Sym^t V_F=\Sym^t A\) (proved for
+two subspaces via an adapted basis and then by induction),
+\(v\in\Sym^t A\). Consequently, pairing \(v\) with \(\ell\cdot g\) vanishes
+for every linear form \(\ell\in A^\perp\) and every \(g\) of degree \(t-1\).
+For any two distinct maximal marked faces \(F,G\), a supporting form exposing
+\(G\) vanishes on \(G\) and is strictly positive at \(q_F\), so
+\(\bar q_F\notin A\).
+
+\emph{Step 1: Every maximal marked face is a facet and \(\codim_V A\le3\).}
+If \(\dim F=r\le d-2\), pick \(\ell\in A^\perp\) with
+\(\ell(\bar q_F)\ne0\). Multiplying the coefficients of~\eqref{eq:commonv}
+by \(\ell\) yields a degree-\((t-1)\) relation on \(U_F\cup\{q_F\}\) with
+nonzero coefficient at \(q_F\), contradicting Lemma~\ref{lem:sep}(2) since
+\(t-1\ge\max(2,r)\). Hence \(\dim F=d-1=t\) for every maximal marked face
+\(F\).
+
+Next suppose \(\codim_{V_F}A\ge3\) for some marked facet \(F\). Then the
+space \(L_F\) of linear forms on \(V_F\) vanishing on \(A+\langle\bar q_F\rangle\)
+has dimension at least \(2\). For each \(\ell\in L_F\), multiplying
+\eqref{eq:commonv} by \(\ell\) gives a degree-\((t-1)\) relation
+\(x\mapsto b_{F,x}\ell(\bar x)\) on \(U_F\). If any such relation is nonzero,
+then \(b_{F,x}\ne0\) for all \(x\in U_F\) by Lemma~\ref{lem:sep}(1), so
+\(\ell\mapsto(b_{F,x}\ell(\bar x))_{x\in U_F}\) injects \(L_F\) into the
+at-most-\(1\)-dimensional space of degree-\((t-1)\) relations on \(U_F\),
+contradicting \(\dim L_F\ge2\). Hence every such product vanishes, meaning
+\(b_{F,x}=0\) for all \(x\in U_F\) outside \(A+\langle\bar q_F\rangle\). The
+remaining support of~\eqref{eq:commonv} lies in an affine section of
+dimension at most \(t-2\), and multiplying by \(\ell'\in A^\perp\) with
+\(\ell'(\bar q_F)\ne0\) yields a degree-\((t-1)\) relation separating
+\(q_F\) from those vertices, contradicting Lemma~\ref{lem:sep}(2). Thus
+\(\codim_{V_F}A\le2\) and hence \(\codim_V A\le3\).
+
+For each marked facet \(F\), choose a nonnegative affine form exposing \(F\)
+on \(P\), normalized to take value \(1\) at a fixed interior point of \(P\).
+Its homogenization lies in \(A^\perp\) (\(\dim A^\perp\le3\)), so these
+normalized forms lie in an affine space of dimension at most \(2\). Each is
+an exposed vertex of their convex hull \(K^*\), since evaluation at \(q_F\)
+vanishes on the form of \(F\) and is positive on every other. For any
+\(z\in P\), the marked facets containing \(z\) correspond to the vertices of
+an exposed face of \(K^*\); unless \(z\) lies in all marked facets, that face
+is a vertex or an edge, so \(z\) belongs to at most two marked facets.
+
+\emph{Step 2: Uniqueness of incidence and parity exclusion.}
+For \(z\in P\), write \(I(z)\) for the set of marked facets containing \(z\).
+If \(I(z)=\{F\}\), there is at most one nonvertex lattice point with this
+incidence: two such points \(z,z'\) would be localized to \(F\), giving a
+degree-\(t\) relation on \(U_F\cup\{z,z'\}\) by~\eqref{eq:twoface} and
+Lemma~\ref{lem:loc}, contradicting Lemma~\ref{lem:sep}(3) (since \(2\le t-1\)).
+Similarly, if \(I(z)=\{F,G\}\) for distinct marked facets \(F,G\), there is
+at most one nonvertex lattice point with incidence \(\{F,G\}\). Indeed, if
+\(z,z'\) both had incidence \(\{F,G\}\), then by~\eqref{eq:twoface} and
+Lemma~\ref{lem:loc} there would be a nonzero degree-\(t\) relation \(h\)
+supported on \(U_F\cup U_G\cup\{z,z'\}\). Multiplying \(h\) by an exposing
+form for \(G\) kills \(U_G\cup\{z,z'\}\) and leaves a degree-\((t-1)\)
+relation on \(U_F\) vanishing on \(U_{F\cap G}\). Because \(z\in F\cap G\)
+lies in \(\conv(U_{F\cap G})\), \(U_{F\cap G}\ne\varnothing\), so full
+support (Lemma~\ref{lem:sep}(1)) forces this relation to vanish identically.
+Interchanging \(F\) and \(G\) confines \(h\) to \(U_{F\cap G}\cup\{z,z'\}\),
+contradicting Lemma~\ref{lem:sep}(3).
+
+Now let \(X_0\) be the set of vertices of \(X\) outside the common
+intersection \(C=\bigcap_F F\) of all marked facets. No four vertices of
+\(X_0\) can share the same parity mod \(2\). Indeed, suppose
+\(x,y_1,y_2,y_3\in X_0\) have the same parity. Their midpoints
+\(m_j=(x+y_j)/2\) are three distinct nonvertex lattice points of \(P\), and
+each has incidence \(I(m_j)=I(x)\cap I(y_j)\ne\varnothing\). Since
+\(|I(x)|\le2\), uniqueness of singleton and doubleton incidences forces
+\(I(x)=\{F,G\}\) and \(\{I(m_1),I(m_2),I(m_3)\}=\{\{F\},\{G\},\{F,G\}\}\).
+Thus one partner, say \(y_1\), satisfies \(I(y_1)=\{F,G\}\), while \(y_2\)
+satisfies \(I(x)\cap I(y_2)=\{F\}\). Then the two distinct midpoints
+\((x+y_2)/2\) and \((y_1+y_2)/2\) both have incidence \(\{F\}\),
+contradicting uniqueness.
+
+Hence \(|X_0|\le3\cdot2^d\). Since at least two distinct facets meet in
+\(C\), \(\dim C\le d-2\) and \(|X\cap C|\le L(d-2)\le M_{d-2}\). Therefore
+\[
+  M_d-1=N\le 3\cdot2^d+M_{d-2}.
+\]
+For \(d\ge5\), \(3\cdot2^d/M_d\le96/126=16/21\) (decreasing in \(d\)) and
+\(M_{d-2}/M_d\le1/9\), giving \(3\cdot2^d+M_{d-2}\le\frac{55}{63}M_d<M_d-1\),
+a contradiction.
+\end{proof}
+
+\section{Bounded-projection localization and the eventual weak bound}\label{sec:proj}
+
+To transfer Theorem~\ref{thm:main}(2) to \(\w(\F_p^d)\) for large primes
+without assuming full stabilization, we extract a maximal bounded projection
+of a recurring weak configuration and localize directly in \(\F_p^d\).
+
+\begin{lemma}[Maximal bounded projection and one-kernel rational lift]\label{lem:lift}
+Fix \(d\ge1\) and \(N\ge2\), and let \(X_p=(x_{p,1},\ldots,x_{p,N})\) be
+\(p\)-hollow \(N\)-tuples in \(\F_p^d\) along an unbounded sequence of
+primes. Passing to a subsequence, there exist \(r\in\{1,\ldots,d\}\), a
+full-dimensional hollow integral configuration \(b_1,\ldots,b_N\in\Z^r\),
+and surjective affine maps \(\pi_p:\F_p^d\to\F_p^r\) such that
+\(\pi_p(x_{p,i})=b_i\bmod p\) for all \(i\) and all large \(p\). Moreover,
+if \(r\ge d-1\), then there exists a unit configuration
+\(y_1,\ldots,y_N\in\Z^d\) (in particular \(N\le L(d)\)) whose first \(r\)
+coordinates are \(b_1,\ldots,b_N\).
+\end{lemma}
+
+\begin{proof}
+Let \(W_p\subset\F_p^N\) be the span of the constant row \(\mathbf{1}\) and
+the \(d\) coordinate rows of \(X_p\). By a diagonal subsequence over the
+countable set \(\Z^N\), membership of \(a\bmod p\in W_p\) stabilizes for
+every \(a\in\Z^N\), forming a saturated lattice \(D\subseteq\Z^N\) of rank
+at most \(d+1\). Extending the primitive vector \(\mathbf{1}\in D\) to a
+\(\Z\)-basis \((\mathbf{1},b^1,\ldots,b^r)\) of \(D\) defines columns
+\(b_i\in\Z^r\) of full affine rank \(r\); for large \(p\), these rows are
+affine functions of \(X_p\), giving the surjective affine maps \(\pi_p\).
+
+Embed \(W_p^\perp\) in the torus \((\R/\Z)^N\) via division by \(p\). For
+each character \(a\in\Z^N\), the average of \(e^{2\pi i a\cdot\theta}\) over
+\(p^{-1}W_p^\perp\) is the indicator of \(a\bmod p\in W_p\), which converges
+to the indicator of \(a\in D\), the Fourier coefficient of Haar measure on
+\(H=\{\theta\in(\R/\Z)^N:a\cdot\theta\equiv0\bmod1\ \forall a\in D\}\).
+Weak convergence implies that \(H\) cannot contain a point with strictly
+positive representatives in \((0,1)^N\) summing to \(1\): a small open
+neighborhood in \((0,1)^N\) with sum in \((1/2,3/2)\) would have positive
+Haar measure, hence contain a point of \(p^{-1}W_p^\perp\) whose
+representatives sum to \(1\) (as \(\mathbf{1}\in W_p\)), producing a
+nonconstant \(p\)-term zero-sum in \(X_p\). Every point of
+\(\intr(\conv\{b_1,\ldots,b_N\})\cap\Z^r\) admits a strictly positive convex
+representation using all \(N\) labels (distributing weights over duplicate
+base sites), which lies in \(H\). Hence \(\conv\{b_1,\ldots,b_N\}\) is
+hollow in \(\Z^r\) and \(r\ge1\). Refining the subsequence across all
+finitely many subsets \(I\subseteq\{1,\ldots,N\}\) with \(|I|\ge2\) applies
+the same Haar obstruction simultaneously to each restricted saturated
+lattice \(D_I\) of \(W_p|_I\).
+
+If \(r=d\), then \(\pi_p\) is invertible for large \(p\) and \(y_i=b_i\)
+works directly. Suppose \(r=d-1\) and choose one extra coordinate row
+\(z_p\) completing \((\mathbf{1},b^1,\ldots,b^{d-1})\) to a spanning set of
+\(W_p\). For each subset \(I\), \(\Q D_I\) contains the span of
+\(\mathbf{1}|_I,b^1|_I,\ldots,b^{d-1}|_I\) and exceeds it in dimension by at
+most \(1\); whenever it exceeds it, pick an integral complementary vector
+\(c_I\in D_I\). Consider the rational linear system in an unknown vector
+\(z\in\Q^N\) and scalars \(a_I,\beta_{I,j}\in\Q\) imposing
+\[
+  z|_I=a_I c_I+\beta_{I,0}\mathbf{1}|_I+\sum_{j=1}^{d-1}\beta_{I,j}b^j|_I
+\]
+for every such \(I\). Modulo all sufficiently large primes, \(z_p\) solves
+this system with all \(a_I\ne0\). Since the rank of a fixed rational linear
+system (with or without an extra equation \(a_I=0\)) agrees modulo all large
+primes, no equation \(a_I=0\) holds identically on the rational solution
+space. Choose a rational solution with all \(a_I\ne0\) and clear
+denominators in \(z\), setting \(y_i=(b_i,z_i)\in\Z^d\). Then every
+\(a\in D_I\) is a rational affine function of \(y|_I\). Pairwise
+restrictions \(I=\{i,j\}\) keep \(y_i\ne y_j\). If any subset \(I\) admitted
+a strictly positive convex combination \(\sum_{i\in I}\theta_i y_i\) equal to
+an integral affine combination \(\sum_{i\in I}n_i y_i\), then
+\(a\cdot\theta=a\cdot n\in\Z\) for all \(a\in D_I\), contradicting the Haar
+obstruction on \(I\). Thus \(y_1,\ldots,y_N\) is a unit configuration.
+\end{proof}
+
+\begin{lemma}[Projected-centroid localization in \(\F_p^d\)]\label{lem:projloc}
+In the setting of Lemma~\ref{lem:lift} with \(r<d\), set \(s=d-r\) and let
+\(P_b=\conv\{b_1,\ldots,b_N\}\subset\R^r\). Let \(F\) be a face of \(P_b\)
+that is inclusion-maximal among faces (including vertices) whose relative
+interior contains a point of \(\Z^r\), and fix \(q\in\relint F\cap\Z^r\).
+Let \(U=\{x_{p,i}:b_i\in F\}\), \(J=\pi_p^{-1}(q\bmod p)\), and pick any
+subset \(Q\subseteq J\setminus X_p\).
+\begin{enumerate}
+\item Every \(p\)-term zero-sum in \((X_p\cup Q)\) using an element of
+\(Q\) lies entirely in \(U\cup Q\).
+\item Let \(t=d-1\) and let \(h\) be a degree-\(t\) relation on
+\(T_p=X_p\cup Q\) in \(\F_p^d\). If \(N-|U|>R_2(d)\), then \(h\) vanishes
+identically on \(X_p\setminus U\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Assign each term of a \(p\)-term zero-sum in \(T_p\) its fixed bounded
+integer label \(b_i\in\Z^r\) (or \(q\) for a term in \(Q\)). Because
+\(\pi_p\) is affine and the tuple has length \(p\), the sum of these
+\(p\) integer vectors is divisible by \(p\), so their ordinary mean
+\(m\in P_b\cap\Z^r\) is integral. Let \(G\) be the minimal face of \(P_b\)
+containing \(m\). Every used base label lies in \(G\); if a term of \(Q\)
+is used, then \(q\in G\), hence \(F\subseteq G\). Since
+\(m\in\relint G\cap\Z^r\), maximality of \(F\) forces \(G=F\). Thus every
+term projects into \(F\), regardless of the unbounded kernel coordinates,
+repeated base labels, or existing sites in \(U\cap J\).
+
+(2) Compute the one-free and two-free contractions of~\eqref{eq:indicator}
+with \(h\) in full ambient coordinates \(\F_p^d\). For any
+\(x\in X_p\setminus U\), by (1) no zero-sum tuple starting at \(x\) meets
+\(Q\), and by \(p\)-hollowness of \(X_p\) the only zero-sum tuple in
+\(X_p\) starting at \(x\) is constant. Hence the one-free constant satisfies
+\(c=h(x)^{p-1}\) and the two-free matrix \(B\) restricted to
+\((X_p\setminus U)^2\) is diagonal with entries \(h(x)^{p-2}\). Since
+\(|X_p\setminus U|=N-|U|>R_2(d)\ge\operatorname{rank}(B)\)
+(Proposition~\ref{prop:rank}), we must have \(c=0\), whence \(h(x)=0\) for
+all \(x\in X_p\setminus U\). (Note also that on \(S=U\cup Q\) with
+\(k=\dim F\) and \(a=\dim\aff_{\F_p}S\le k+s\), imposing full-coordinate
+affinity has codimension \(|S|-a-1\), which equals
+\(|U|+p^s-|U\cap J|-(k+s+1)\) when \(Q=J\setminus X_p\); the exterior
+diagonal argument above avoids needing any affine determination of the
+auxiliary kernel heights.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(3) and Corollary~\ref{cor:egz}]
+For \(d=4\), full stabilization \(\w(\F_p^4)=L(4)\le33\) is established in
+\cite{PW4} (and the fiber estimate below also yields \(\w(\F_p^4)\le33\)
+directly without full stabilization using \(|U|\le9\) and two fresh fiber
+points). Assume \(d\ge5\), and suppose \(N\) is a recurring value of
+\(\w(\F_p^d)\) along unbounded primes. Apply Lemma~\ref{lem:lift}. If
+\(r\ge d-1\), then \(N\le L(d)\).
+
+Suppose \(r\le d-2\), so \(s=d-r\ge2\), and apply Lemma~\ref{lem:projloc}
+with \(Q=J\setminus X_p\) (the entire fresh fiber over \(q\)) and \(t=d-1\).
+Because \(F\) is a proper face of \(P_b\), \(\dim\aff U\le\dim F+s\le d-1\),
+so \(|U|\le M_{d-1}\) by Theorem~\ref{thm:main}(1). If the exterior budget
+\(N-|U|>R_2(d)\) fails, then
+\[
+  N\le R_2(d)+M_{d-1}\le M_d-\binom{d+1}{2}+4,
+\]
+since \(M_d-R_2(d)-M_{d-1}\ge\frac{d-1}{2d-1}M_d-R_2(d)+M_{d-1}>M_{d-1}\)
+(using the inequality of~\eqref{eq:twoface}) and
+\(M_{d-1}\ge M_4=35>\binom{6}{2}-4=11\) (growing faster than
+\(\binom{d+1}{2}\)).
+
+Suppose instead that \(N-|U|>R_2(d)\). By Lemma~\ref{lem:projloc}(2), the
+evaluation rows of \(\cP_t\) on \(X_p\setminus U\) are linearly independent
+modulo the span of the evaluation rows on \(U\cup J\). On \(J\cong\F_p^s\),
+for \(p>t\) the evaluation rows of \(\cP_t\) span a space of dimension
+\(H_s(t)=\binom{s+t}{s}\). Choose a linear functional on \(\F_p^r\),
+translated to vanish at \(q\bmod p\), whose pullback \(\ell\) to \(\F_p^d\)
+is nonzero at every point of \(U\setminus J\) (possible for \(p>N\)).
+Multiplying any degree-\(t\) dependence among the rows of \(U\setminus J\)
+modulo \(J\) by \(\ell\) produces a degree-\((t-1)\) relation on \(U\). By
+Lemma~\ref{lem:sep}(1) (or constants if \(|U|\le1\)), this relation space has
+dimension at most \(1\), and vanishes identically whenever
+\(U\cap J\ne\varnothing\) (as the product vanishes on \(U\cap J\)). Hence
+\(U\setminus J\) contributes at least \(|U\setminus J|-\mathbf{1}_{U\cap J=\varnothing}\)
+additional independent rows modulo \(J\). Counting total independent rows
+against \(\dim\cP_t=M_d\) gives
+\[
+  (N-|U|)+H_s(t)+|U\setminus J|-\mathbf{1}_{U\cap J=\varnothing}\le M_d,
+\]
+that is,
+\[
+  N\le M_d-H_s(t)+\max\{1,|U\cap J|\}.
+\]
+Because \(U\cap J\) is \(p\)-hollow in \(J\cong\F_p^s\), we have
+\(|U\cap J|\le4\) for \(s=2\) (by Reiher's theorem \cite{Reiher}) and
+\(|U\cap J|\le M_s\) for \(s\ge3\) (by Theorem~\ref{thm:main}(1), with
+\(M_3=10\) also immediate from Proposition~\ref{prop:rank}). At \(s=2\),
+\(H_2(t)-4=\binom{d+1}{2}-4\). For \(3\le s\le d-1=t\),
+\(H_s(t)-M_s=\binom{s+t}{s}-\binom{2s-1}{s}\ge\binom{s+t-1}{s-1}\ge\binom{d+1}{2}\).
+Combining both cases proves~\eqref{eq:cutoff}. Because
+\(\binom{d+1}{2}-4\ge11>2\) for \(d\ge5\),~\eqref{eq:cutoff} together with
+Theorem~\ref{thm:main}(2) gives \(\w(\F_p^d)\le M_d-2\) for all
+sufficiently large primes \(p\).
+
+Corollary~\ref{cor:egz} now follows directly: Zakharov's Theorem~1.2
+\cite{Zak} gives \(s(C_p^d)=p\,\w(\F_p^d)+o_d(p)\le(M_d-2)p+o_d(p)\);
+padding a short-zero-sum-free sequence with \(p-1\) zeros yields
+\(\eta(C_p^d)\le s(C_p^d)-p+1\le(M_d-3)p+o_d(p)\); and Theorem~1.2 of the
+preprint \cite{HZ} with \(W=M_d-2\) gives \(s(C_n^d)\le(M_d-2)n+o_d(n)\)
+for arbitrary positive integers \(n\to\infty\).
+\end{proof}
+
+\section{Narrowing dimension-five stabilization}\label{sec:dim5}
+
+To prove Theorem~\ref{thm:dim5}, we first record a general gluing lemma for
+partially bounded facet patches and isolate the inherited rank-four patch
+input.
+
+\begin{lemma}[Gluing up to three deficient facet patches]\label{lem:glue}
+Let \(X_p=(x_{p,1},\ldots,x_{p,N})\) be \(p\)-hollow in \(\F_p^d\) along an
+unbounded sequence of primes, with maximal bounded projection
+\(b_1,\ldots,b_N\in\Z^r\) (\(r<d\)) contained in an integral hollow
+polytope \(K\subset\R^r\), and write \(s=d-r\). For each nonempty facet
+patch \(I=\{i:b_i\in F\}\) over a facet \(F\) of \(K\), let
+\(D_I\subseteq\Z^I\) be the saturated lattice of bounded rows of \(W_p|_I\),
+\(B_I=\Q D_I\), and \(e_I=\dim(W_p|_I)-\dim_\Q B_I\) (stabilized on a
+subsequence). If every facet patch satisfies \(e_I=0\) except for at most
+three patches satisfying \(e_I=1\), then \(N\le L(d)\).
+\end{lemma}
+
+\begin{proof}
+Complete the base coordinates to full coordinates by \(s\) height
+coordinates. On each patch \(I\), the linear forms on the height space that
+restrict to \(B_I\bmod p\) form a subspace of codimension \(e_I\), since the
+base rows already lie in \(B_I\). For the at most three patches with
+\(e_I=1\), pass to a further subsequence stabilizing both the coincidence
+pattern and the linear rank of their normal lines in the dual height space.
+At most three distinct normal lines admit a simultaneous rational normal
+form under a change of height basis at each prime: independent lines map to
+coordinate axes, while three distinct coplanar lines map to two coordinate
+axes and their sum.
+
+In these normalized height coordinates, seek \(s\) rational height rows
+\(z^1,\ldots,z^s\in\Q^N\) satisfying: (a) on every full patch (\(e_I=0\)),
+all \(z^\alpha|_I\) lie in \(B_I\) and span it together with the base rows;
+(b) on each patch with \(e_I=1\), the indicated codimension-\(1\) subspace
+of height forms lies in \(B_I\) and spans it with the base, and for every
+subset \(J\subset I\) where \(B_J\) strictly contains \(B_I|_J\) (necessarily
+by dimension \(1\)), the complementary height form lies in \(B_J\) and is
+nonzero modulo \(B_I|_J\). These are rational linear inclusions combined
+with finitely many nonvanishing-minor conditions. Because the normalized
+finite-field heights satisfy all of them modulo arbitrarily large primes,
+none of the minors vanishes identically on the rational linear solution
+space. Choose a rational solution meeting all open minor conditions
+simultaneously and clear denominators. Every prospective strict lattice
+witness projects to an integer point of \(K\), hence lies in a single facet
+patch \(I\), where the Haar obstruction on \(D_I\) excludes it; pairwise
+restrictions likewise distinguish labels over the same base site. Thus the
+resulting rational lift is a unit configuration of size \(N\), giving
+\(N\le L(d)\).
+\end{proof}
+
+\begin{lemma}[Fully bounded rank-four patches]\label{lem:r4patch}
+Let \(X_p\) be a \(p\)-hollow sequence of \(N\) labeled sites in \(\F_p^4\)
+along unbounded primes, with saturated bounded-row lattice \(D\) of affine
+rank \(r\) and deficiency \(e=\dim W_p-\operatorname{rank}(D)\).
+\begin{enumerate}
+\item If \(N\ge21\), then \(e=0\) (after a change of basis at each prime,
+all original finite-field coordinates are bounded).
+\item If \(N=20\), then \(e\le1\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In rank \(r=1\), two adjacent integer layers carry at most \(2\cdot9=18\)
+sites (using \(\w(\F_p^3)=9\) eventually \cite{PW3}). In rank \(r=2\), a
+hollow polygon either has width \(1\) (at most \(18\) sites) or embeds in
+\(2\Delta_2\); in the latter case corner mass \(A\) and midpoint mass \(B\)
+satisfy \(2A+B\le27\) and \(B\le12\) (from line cap \(9\) and point cap
+\(4\)), forcing integer mass at most \(19\). Thus any patch with \(N\ge20\)
+has \(r\ge3\), which proves (2) immediately.
+
+For (1), suppose \(r=3\) and \(N\ge21\). By the classification of maximal
+integral lattice-free three-polytopes \cite{AWW,AKW}, the hollow base either
+projects onto a hollow polygon (giving at most \(19\)) or embeds in one of
+the twelve bounded integral models. With point cap \(2\), line cap \(4\),
+and plane cap \(9\), the exact rational LP optimum across all twelve models
+is \(64/3\) on \(3\Delta_3\) and at most \(20\) on the other eleven models
+\cite{PW4}. Hence \(N=21\) on \(3\Delta_3\), leaving exactly sixteen
+feasible integer profiles, every one of which has a triangular facet
+carrying nine sites whose bounded coordinate sum is not divisible by \(3\)
+\cite{PW4}. Applying Lemma~\ref{lem:lift} to those nine labeled sites inside
+the three-space above that facet (with two retained bounded base
+coordinates, hence kernel dimension at most \(1\)) yields a genuine
+three-dimensional unit nine preserving both bounded coordinates. By the
+prismatic-nine classification \cite{PW3}, every three-dimensional unit nine
+satisfies \(B_{ij}^++B_{ij}^-=A_i+A_j\) and hence has coordinate sum
+\(3(A_1+A_2+A_3)\equiv0\bmod3\) in every integral projection, a
+contradiction. Thus \(r=4\) and \(e=0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dim5}]
+Suppose \(N>L(5)\) recurs as a value of \(\w(\F_p^5)\) along unbounded
+primes, and apply Lemma~\ref{lem:lift} to obtain a maximal bounded
+projection in rank \(r\in\{1,\ldots,5\}\). Taking two parallel layers of an
+extremal four-dimensional configuration shows \(L(5)\ge2L(4)\), while
+Edel's construction gives \(L(5)\ge42\) \cite{Edel,Zak}.
+
+Ranks \(r=5\) and \(r=4\) are ruled out by Lemma~\ref{lem:lift}. At \(r=1\),
+two layers hold at most \(2\w(\F_p^4)=2L(4)\le L(5)\) eventually by
+rank-four stabilization \cite{PW4}. It remains to treat \(r=2\) and
+\(r=3\).
+
+\emph{Rank-two base.} Width one reduces to two layers, so assume the base
+lies in \(2\Delta_2\). Let \(a_1,a_2,a_3\le9\) be the corner populations and
+\(m_1,m_2,m_3\le9\) the opposite midpoint populations, with side populations
+\(n_i=\sum_{j\ne i}a_j+m_i\). Each side lies in a hyperplane, so
+\(n_i\le L(4)<N/2\). If \(N\ge48\), the complement of any side has three
+sites of total mass at most \(27\), so \(n_i\ge21\) for all three sides;
+Lemma~\ref{lem:r4patch}(1) and Lemma~\ref{lem:glue} then give \(N\le L(5)\).
+For \(44\le N\le47\), exhaustive enumeration of the six integer weights in
+\texttt{projection\_checks.py} verifies that every side has either
+\(n_i\ge20\) (hence \(e_I\le1\) by Lemma~\ref{lem:r4patch}) or \(n_i=19\)
+with both endpoint populations at least \(5\). In the latter case we also
+have \(e_I\le1\): if a four-dimensional patch of mass \(19\) stopped in
+rank at most \(2\), its base would have to occupy all six sites of
+\(2\Delta_2\) (deleting a corner leaves at most \(9+4+4=17\), and deleting a
+midpoint gives \(B\le8\) and \(A+B\le17\)); the original three-level side
+coordinate would be an integral affine form on the generated lattice of
+\(2\Delta_2\), hence take the same parity on all three corners, forcing one
+extreme level to contain a single corner of mass at most \(4\), contradicting
+the endpoint lower bound \(5\). Since \(2\Delta_2\) has only three sides,
+Lemma~\ref{lem:glue} excludes every \(N\ge44\) in rank two.
+
+\emph{Rank-three base.} A proper hollow projection reduces to \(r\le2\).
+Otherwise the base embeds in one of the twelve bounded maximal integral
+hollow three-polytopes of \cite{AWW,AKW}. By the weak constants in ranks
+\(2,3,4\) and rank-four stabilization \cite{PW4}, point, line, and plane
+populations are bounded by \(4\), \(9\), and \(L(4)\), respectively. The
+exact rational LP certificates verified in \texttt{projection\_checks.py}
+yield Table~\ref{tab:r5lp}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact rational LP optima over the twelve bounded three-dimensional
+models (point cap \(4\), line cap \(9\)).}\label{tab:r5lp}
+\vspace{4pt}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Plane cap & Optimum on \(3\Delta_3\) & Maximum over the other eleven models \\
+\midrule
+33 & \(54\) & \(533/10\) \\
+26 & \(54\) & \(99/2\) \\
+24 & \(158/3\) & \(95/2\) \\
+23 & \(154/3\) & \(93/2\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+From \(L(4)\le33\) we initially have \(N\le54\), and since \(N>2L(4)\) this
+lowers the plane cap to \(L(4)\le26\). On \(3\Delta_3\), if all four facets
+had mass at least \(21\), Lemma~\ref{lem:r4patch}(1) and
+Lemma~\ref{lem:glue} would give \(N\le L(5)\). Move a facet of mass at most
+\(20\) to \(x_1+x_2+x_3=3\). Counting that facet twice, its center \((1,1,1)\)
+once more, and twelve lines once each—namely the three coordinate axes from
+\(0\) to \(3u\) and, for each unordered pair \(u,v\) of standard unit
+vectors, the three lines through \((2u,u+v,2v)\), \((u,u+v,u+2v)\), and
+\((v,u+v,v+2u)\)—counts every lattice point of \(3\Delta_3\) exactly three
+times, yielding \(3N\le2\cdot20+4+12\cdot9=152\), so \(N\le50\) (and
+\(99/2<50\) rules out all other models at \(N\ge50\)). At \(N\in\{48,49,50\}\)
+the plane cap drops to \(24\), and at \(N=47\) to \(23\); Table~\ref{tab:r5lp}
+eliminates the other eleven models at all four values \(N\in\{47,48,49,50\}\).
+
+On \(3\Delta_3\), any line carrying \(9\) original sites lifts via
+Lemma~\ref{lem:lift} inside its three-dimensional preimage (as rank \(1\)
+carries at most \(2\cdot4=8\)) to a genuine prismatic nine preserving the
+line coordinate; its projected weight tuple is therefore constrained to the
+prismatic line profiles (for three consecutive levels, only
+\((1,4,4),(3,3,3),(4,4,1)\)). Moreover, a facet of mass at most \(19\) whose
+center lies in the relative interior of the convex hull of its occupied
+sites and in their generated affine lattice gains an extra bounded row by
+the subset Haar argument, giving \(e_I\le1\). Any configuration escaping
+Lemma~\ref{lem:glue} must therefore have either all four facets of mass at
+most \(20\), or a facet of mass at most \(19\) failing this center test. The
+exact exhaustion in \texttt{projection\_checks.py} (fixing a facet of mass
+at most \(20\) and searching within the cover slack \(152-3N\)) rules out
+every profile at \(N=47,48,49,50\). Thus \(N\le46\).
+\end{proof}
+
+\begin{remark}[Arithmetic limit at mass \(46\)]
+At \(N=46\), the lexicographically ordered weights
+\[
+  (0,3,3,0,3,3,3,3,2,0,2,3,3,3,3,3,3,3,3,0)
+\]
+on the twenty lattice points of \(3\Delta_3\) satisfy all point, line, plane
+(cap \(22\)), and prismatic-nine tests, with all four facets having mass
+\(20\). Four unconstrained height hyperplanes in a two-dimensional kernel
+can have a cross-ratio varying with \(p\), outside the three-hyperplane
+normalization of Lemma~\ref{lem:glue}.
+\end{remark}
+
+\section*{Finite Verification}
+
+Three self-contained Python scripts using only the standard library accompany
+this manuscript: \texttt{contraction\_checks.py},
+\texttt{localization\_checks.py}, and \texttt{projection\_checks.py}. They
+contain zero \texttt{assert} statements (every check raises
+\texttt{RuntimeError} on failure) and yield byte-identical output under both
+\texttt{python3 -I -B} and \texttt{python3 -O -I -B}. They certify the exact
+rational primal/dual LP optima of Table~\ref{tab:r5lp}, the rank-two and
+tetrahedral exhaustions of Section~\ref{sec:dim5}, the 33-vertex quartic
+counterexample of Proposition~\ref{prop:33ex}, and finite-field contraction
+and localization identities. All all-dimensional theorems in
+Sections~\ref{sec:rank}--\ref{sec:proj} are proved analytically.
+
+\section*{Author Contributions and Use of AI}
+
+Peiwei Wu and Qian Peng conceived the research program, posed the problem,
+directed the proof strategy, and take responsibility for the content of the
+paper. AI assistants (Codex and Antigravity) contributed to proof
+exploration, verification scripting, and manuscript drafting.
+
+\begingroup
+\footnotesize
+\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt plus 0.5pt}
+
+\bibitem{AlonDubiner}
+N. Alon and M. Dubiner, \emph{A lattice point problem and additive number
+theory}, Combinatorica \textbf{15} (1995), no.~3, 301--309.
+\href{https://doi.org/10.1007/bf01299737}{doi:10.1007/bf01299737}.
+
+\bibitem{AKW}
+G. Averkov, J. Kr\"umpelmann, and S. Weltge, \emph{Notions of maximality
+for integral lattice-free polyhedra: the case of dimension three}, Math.
+Oper. Res. \textbf{42} (2017), no.~4, 1035--1062.
+\href{https://doi.org/10.1287/moor.2016.0836}{doi:10.1287/moor.2016.0836}.
+
+\bibitem{AWW}
+G. Averkov, C. Wagner, and R. Weismantel, \emph{Maximal lattice-free
+polyhedra: finiteness and an explicit description in dimension three}, Math.
+Oper. Res. \textbf{36} (2011), no.~4, 721--742.
+\href{https://doi.org/10.1287/moor.1110.0510}{doi:10.1287/moor.1110.0510}.
+
+\bibitem{Edel}
+Y. Edel, C. Elsholtz, A. Geroldinger, S. Kubertin, and L. Rackham,
+\emph{Zero-sum problems in finite abelian groups and affine caps}, Q. J.
+Math. \textbf{58} (2007), no.~2, 159--186.
+\href{https://doi.org/10.1093/qmath/ham003}{doi:10.1093/qmath/ham003}.
+
+\bibitem{Elsholtz}
+C. Elsholtz, \emph{Lower bounds for multidimensional zero sums},
+Combinatorica \textbf{24} (2004), no.~3, 351--358.
+\href{https://doi.org/10.1007/s00493-004-0022-y}{doi:10.1007/s00493-004-0022-y}.
+
+\bibitem{EGZ}
+P. Erd\H{o}s, A. Ginzburg, and A. Ziv, \emph{Theorem in the additive number
+theory}, Bull. Res. Council Israel Sect. F \textbf{10} (1961), 41--43.
+
+\bibitem{HZ}
+D. Han and H. Zhang, \emph{On the Erd\H{o}s--Ginzburg--Ziv problem for
+\(\Z_n^3\)}, preprint, \href{https://arxiv.org/abs/2611.25050v1}{arXiv:2611.25050v1}
+(November 2026).
+
+\bibitem{Naslund}
+E. Naslund, \emph{Exponential bounds for the Erd\H{o}s--Ginzburg--Ziv
+constant}, J. Combin. Theory Ser. A \textbf{174} (2020), 105185.
+\href{https://doi.org/10.1016/j.jcta.2019.105185}{doi:10.1016/j.jcta.2019.105185}.
+
+\bibitem{PW3}
+Q. Peng and P. Wu, \emph{Exact Erd\H{o}s--Ginzburg--Ziv and Short Zero-Sum
+Constants of \(\Z_p^3\) for Large Primes}, Zenodo, December 2026.
+\href{https://doi.org/10.5281/zenodo.25061344}{doi:10.5281/zenodo.25061344}.
+
+\bibitem{PW4}
+Q. Peng and P. Wu, \emph{Rank-Four Erd\H{o}s--Ginzburg--Ziv Stabilization
+and an Upper Bound of \(32\) for the Lattice Constant}, Zenodo, December
+2026.
+\href{https://doi.org/10.5281/zenodo.25066650}{doi:10.5281/zenodo.25066650}.
+
+\bibitem{Rado}
+R. Rado, \emph{A combinatorial theorem on vector spaces}, J. London Math.
+Soc. \textbf{37} (1962), 351--353.
+\href{https://doi.org/10.1112/jlms/s1-37.1.351}{doi:10.1112/jlms/s1-37.1.351}.
+
+\bibitem{Reiher}
+C. Reiher, \emph{On Kemnitz' conjecture concerning lattice-points in the
+plane}, Ramanujan J. \textbf{13} (2007), nos.~1--3, 333--337.
+\href{https://doi.org/10.1007/s11139-006-0256-y}{doi:10.1007/s11139-006-0256-y}.
+
+\bibitem{Tao}
+T. Tao, \emph{A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt
+capset bound}, blog post, May 2016.
+\href{https://terrytao.wordpress.com/2016/05/18/a-symmetric-formulation-of-the-croot-lev-pach-ellenberg-gijswijt-capset-bound/}{terrytao.wordpress.com}.
+
+\bibitem{Zak}
+D. Zakharov, \emph{Convex geometry and the Erd\H{o}s--Ginzburg--Ziv
+problem}, Discrete Analysis 2026:3, 55~pp.
+\href{https://doi.org/10.19086/da.165216}{doi:10.19086/da.165216}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
